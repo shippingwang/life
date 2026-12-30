@@ -1,3 +1,44 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "id": "angkor-sunrise",
+      "src": "angkor-sunrise.jpg",
+      "title": "Angkor",
+      "place": "Siem Reap",
+      "date": "2025-10-19",
+      "alt": "柬埔寨吴哥清晨",
+      "w": 1800,
+      "h": 1060
+    },
+    {
+      "id": "panda-bamboo",
+      "src": "panda-bamboo.jpg",
+      "title": "Bamboo",
+      "place": "Chengdu",
+      "date": "2025-10-23",
+      "alt": "熊猫与竹",
+      "w": 1800,
+      "h": 1111
+    },
+    {
+      "id": "desk-bluehour",
+      "src": "desk-bluehour.jpg",
+      "title": "Blue hour",
+      "place": "—",
+      "date": "2025-11-16",
+      "alt": "蓝调时刻的桌面",
+      "w": 1800,
+      "h": 1200
+    },
+    {
+      "id": "jeju-coast",
+      "src": "jeju-coast.jpg",
+      "title": "Coast",
+      "place": "Jeju",
+      "date": "2025-12-10",
+      "alt": "济州海岸",
+      "w": 1800,
+      "h": 1200
+    }
+  ]
 }
