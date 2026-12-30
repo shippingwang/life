@@ -285,7 +285,7 @@ def render_essays(essays: list[Essay]) -> str:
     return f"""<section class="essays" aria-label="essays">
   <div class="sec-head">
     <h2 class="sec-head__title">Essays</h2>
-    <p class="sec-head__lead">一行一篇，叠着往下读</p>
+    <p class="sec-head__lead">勿以善小而不为</p>
   </div>
   <ul class="essays__list">{"".join(rows)}</ul>
 </section>"""
@@ -296,7 +296,7 @@ def render_index(photos: list[Photo], essays: list[Essay]) -> str:
   <main class="page wrap">
     <header class="page-head">
       <h1 class="page-head__title">life</h1>
-      <p class="page-head__lead">摄影，与日常写下的句子</p>
+      <p class="page-head__lead">Il n’y a qu’un héroïsme au monde : c’est de voir le monde tel qu’il est, et de l’aimer.</p>
     </header>
     {render_photos(photos)}
     {render_essays(essays)}
