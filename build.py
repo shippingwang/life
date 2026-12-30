@@ -16,12 +16,42 @@ PHOTOS = ROOT / "photos"
 MANIFEST = PHOTOS / "manifest.json"
 WEB = PHOTOS / "web"
 ESSAYS = ROOT / "essays"
+PAGE = ROOT / "page.md"
 STATIC = ROOT / "static"
 DIST = ROOT / "dist"
 
 SITE_TITLE = "life"
 HOME_URL = "/"
 BASE = "/life"
+
+
+@dataclass
+class PageCopy:
+    title: str
+    lead: str
+    photos_label: str
+    essays_label: str
+    essays_lead: str
+
+
+def load_page_copy() -> PageCopy:
+    defaults = PageCopy(
+        title="life",
+        lead="",
+        photos_label="Photography",
+        essays_label="Essays",
+        essays_lead="",
+    )
+    if not PAGE.is_file():
+        return defaults
+    meta, _body = parse_front_matter(PAGE.read_text(encoding="utf-8"))
+    return PageCopy(
+        title=meta.get("title") or defaults.title,
+        lead=meta.get("lead") or defaults.lead,
+        photos_label=meta.get("photos_label") or defaults.photos_label,
+        essays_label=meta.get("essays_label") or defaults.essays_label,
+        essays_lead=meta.get("essays_lead") or defaults.essays_lead,
+    )
 
 
 @dataclass
@@ -221,11 +251,12 @@ def shell(title: str, body: str, active: str = "life") -> str:
 """
 
 
-def render_photos(photos: list[Photo]) -> str:
+def render_photos(photos: list[Photo], page: PageCopy) -> str:
+    label = html.escape(page.photos_label)
     if not photos:
-        return """<section class="photos" aria-label="photography">
+        return f"""<section class="photos" aria-label="photography">
   <div class="sec-head">
-    <h2 class="sec-head__title">Photography</h2>
+    <h2 class="sec-head__title">{label}</h2>
     <p class="sec-head__lead">图库还空着。把压缩后的照片放进 photos/web，并写入 photos/manifest.json。</p>
   </div>
   <p class="photos__empty">暂无作品</p>
@@ -246,7 +277,7 @@ def render_photos(photos: list[Photo]) -> str:
         )
     return f"""<section class="photos" aria-label="photography">
   <div class="sec-head">
-    <h2 class="sec-head__title">Photography</h2>
+    <h2 class="sec-head__title">{label}</h2>
     <p class="sec-head__lead">{len(photos)} frames</p>
   </div>
   <div class="photos__grid">{"".join(cells)}</div>
@@ -258,11 +289,14 @@ def render_photos(photos: list[Photo]) -> str:
 </div>"""
 
 
-def render_essays(essays: list[Essay]) -> str:
+def render_essays(essays: list[Essay], page: PageCopy) -> str:
+    label = html.escape(page.essays_label)
+    lead = html.escape(page.essays_lead) if page.essays_lead else ""
+    lead_html = f'\n    <p class="sec-head__lead">{lead}</p>' if lead else ""
     if not essays:
-        return """<section class="essays" aria-label="essays">
+        return f"""<section class="essays" aria-label="essays">
   <div class="sec-head">
-    <h2 class="sec-head__title">Essays</h2>
+    <h2 class="sec-head__title">{label}</h2>
   </div>
   <p class="essays__empty">还没有文章。</p>
 </section>"""
@@ -284,25 +318,25 @@ def render_essays(essays: list[Essay]) -> str:
         )
     return f"""<section class="essays" aria-label="essays">
   <div class="sec-head">
-    <h2 class="sec-head__title">Essays</h2>
-    <p class="sec-head__lead">勿以善小而不为</p>
+    <h2 class="sec-head__title">{label}</h2>{lead_html}
   </div>
   <ul class="essays__list">{"".join(rows)}</ul>
 </section>"""
 
 
-def render_index(photos: list[Photo], essays: list[Essay]) -> str:
+def render_index(photos: list[Photo], essays: list[Essay], page: PageCopy) -> str:
+    lead = html.escape(page.lead) if page.lead else ""
+    lead_html = f'\n      <p class="page-head__lead">{lead}</p>' if lead else ""
     body = f"""
   <main class="page wrap">
     <header class="page-head">
-      <h1 class="page-head__title">life</h1>
-      <p class="page-head__lead">Il n’y a qu’un héroïsme au monde : c’est de voir le monde tel qu’il est, et de l’aimer.</p>
+      <h1 class="page-head__title">{html.escape(page.title)}</h1>{lead_html}
     </header>
-    {render_photos(photos)}
-    {render_essays(essays)}
+    {render_photos(photos, page)}
+    {render_essays(essays, page)}
   </main>
 """
-    return shell(SITE_TITLE, body)
+    return shell(page.title or SITE_TITLE, body)
 
 
 def write(path: Path, text: str) -> None:
@@ -324,9 +358,10 @@ def main() -> None:
             if path.is_file() and path.name != ".gitkeep":
                 shutil.copy2(path, photos_out / path.name)
 
+    page = load_page_copy()
     photos = load_photos()
     essays = load_essays()
-    write(DIST / "index.html", render_index(photos, essays))
+    write(DIST / "index.html", render_index(photos, essays, page))
     print(f"built {len(photos)} photos + {len(essays)} essays → {DIST}")
 
 
