@@ -9,9 +9,11 @@
   --moss: #4a6b4e;
   --font-display: "ZCOOL XiaoWei", "Songti SC", "Noto Serif SC", serif;
   --font-body: "Noto Serif SC", "Songti SC", serif;
+  --font-nav-links: "Noto Serif SC", "Songti SC", serif;
   --font-sans: "Noto Sans SC", "PingFang SC", sans-serif;
   --pad: clamp(0.85rem, 2.8vw, 1.6rem);
   --max: 52rem;
+  --nav-max: 48rem;
 }
 
 *,
@@ -56,7 +58,7 @@ img {
 }
 
 .nav .wrap {
-  width: min(100% - var(--pad) * 2, 48rem);
+  width: min(100% - var(--pad) * 2, var(--nav-max));
 }
 
 .nav__inner {
@@ -90,7 +92,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  font-family: var(--font-body);
+  font-family: var(--font-nav-links);
   font-size: 0.9rem;
   letter-spacing: 0.05em;
 }
@@ -385,11 +387,13 @@ img {
 
   .nav__inner {
     gap: 0.65rem;
+    min-height: 3rem;
   }
 
   .nav__links {
     gap: 0.55rem 0.9rem;
     font-size: 0.88rem;
+    justify-content: flex-end;
   }
 
   .essay__row {
