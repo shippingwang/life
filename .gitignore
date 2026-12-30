@@ -1,0 +1,11 @@
+dist/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+photos/originals/
+*.RAW
+*.NEF
+*.CR2
+*.ARW
+*.DNG
